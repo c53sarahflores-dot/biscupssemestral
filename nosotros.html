@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nosotros | Portafolio Empresarial Educativo</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header>
+        <h1>Sobre Nosotros</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="nosotros.html" class="activo">Nosotros</a></li>
+                <li><a href="mision.html">Misión</a></li>
+                <li><a href="vision.html">Visión</a></li>
+                <li><a href="productos.html">Productos y Servicios</a></li>
+                <li><a href="contacto.html">Contáctanos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section>
+        <h2>Nuestra Historia</h2>
+        <p>BisCups nació como una propuesta estudiantil enfocada en resolver uno de los problemas ambientales más urgentes: el exceso de residuos generados por los vasos desechables. Inspirados en la tradición europea del biscotti y en la tendencia global hacia la sustentabilidad, desarrollamos un vaso comestible resistente, artesanal y delicioso.</p>
+
+        <p>El proyecto comenzó experimentando con diferentes recetas hasta lograr una mezcla que soportara bebidas calientes sin perder su textura. Poco después, Bis Cups se convirtió en un concepto integral que combina innovación gastronómica con conciencia ecológica. Hoy buscamos posicionarnos en cafeterías, tiendas ecológicas, ferias gastronómicas y plataformas digitales, llevando esta experiencia única a nuevos consumidores.</p>
+
+        <h2>Valores</h2>
+        <ul>
+            <li>Sustentabilidad: Reducir residuos a través de productos comestibles y biodegradables.</li>
+            <li>Innovación: Crear experiencias multisensoriales y ecológicas que transformen el consumo cotidiano.</li>
+            <li>Calidad artesanal: Cada vaso es elaborado a mano con ingredientes seleccionados.</li>
+            <li>Responsabilidad social: Impulsamos un consumo más consciente y respetuoso con el medio ambiente.</li>
+            <li>Autenticidad: Productos honestos, transparentes y elaborados con dedicación.</li>
+        </ul>
+
+        <!-- Carrusel de Imágenes -->
+        <div class="carrusel-contenedor">
+            <h3 class="carrusel-titulo">Galería BisCups</h3>
+            <div class="carrusel" id="carruselNosotros">
+                <div class="carrusel-slide activa">
+                    <img src="carr1.jpg" alt="Brochas ecológicas Brushseeds">
+                </div>
+                <div class="carrusel-slide">
+                    <img src="carr2.jpg" alt="Logo Brushseeds">
+                </div>
+                <div class="carrusel-slide">
+                    <img src="carr3.jpg" alt="Nuestra misión sustentable">
+                </div>
+                <div class="carrusel-slide">
+                    <img src="carr4.jpg" alt="Nuestra visión ecológica">
+                </div>
+                <div class="carrusel-slide">
+                    <img src="carr5.jpg" alt="Brocha eco individual">
+                </div>
+            </div>
+            <div class="carrusel-dots" id="carruselDots">
+                <button class="carrusel-dot activo"></button>
+                <button class="carrusel-dot"></button>
+                <button class="carrusel-dot"></button>
+                <button class="carrusel-dot"></button>
+                <button class="carrusel-dot"></button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 BisCups | Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Script sencillo para el carrusel -->
+    <script>
+        const slides = document.querySelectorAll('#carruselNosotros .carrusel-slide');
+        const dots = document.querySelectorAll('#carruselDots .carrusel-dot');
+        let indice = 0;
+
+        function mostrarSlide(n) {
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('activa', i === n);
+            });
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('activo', i === n);
+            });
+        }
+
+        function siguienteSlide() {
+            indice = (indice + 1) % slides.length;
+            mostrarSlide(indice);
+        }
+
+        // Rotación automática cada 4 segundos
+        let intervalo = setInterval(siguienteSlide, 4000);
+
+        // Permitir cambiar con los puntos
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                indice = i;
+                mostrarSlide(indice);
+                clearInterval(intervalo);
+                intervalo = setInterval(siguienteSlide, 4000);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+/* =========================
+   PALETA BIS CUPS
+   ========================= */
+:root {
+    --bg-page: #F7F3EF;          /* fondo general cálido pero neutro */
+    --bg-surface: #FFFFFF;       /* tarjetas / secciones */
+    --color-primary: #3B2618;    /* café espresso */
+    --color-accent: #D58A8A;     /* rosa/malva suave */
+    --color-accent-soft: #F3D5CF;
+    --color-border: #E0D3C6;
+    --text-main: #76695F;
+    --text-muted: #76695F;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.06);
+    --radius-card: 18px;
+    --radius-pill: 999px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* =========================
+   HEADER + NAV (con degradado restaurado)
+   ========================= */
+header {
+    background: linear-gradient(135deg, var(--color-primary), #D2A679); /* degradado restaurado */
+    color: #FFFFFF;
+    padding: 1.3rem 1rem 1rem;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+    letter-spacing: 0.03em;
+}
+
+nav ul {
+    list-style: none;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.4rem 0.7rem;
+    margin: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-pill);
+}
+
+nav li {
+    margin: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #FDFDFC;
+    padding: 0.35rem 0.9rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+nav a:hover,
+nav a.activo {
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    transform: translateY(-1px);
+}
+
+/* =========================
+   SECCIONES
+   ========================= */
+section {
+    max-width: 1100px;
+    margin: 2.3rem auto;
+    padding: 2.2rem 2rem;
+    background-color: var(--bg-surface);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--color-border);
+}
+
+section h2 {
+    margin-top: 0;
+    text-align: center;
+    font-size: 1.8rem;
+    letter-spacing: 0.02em;
+}
+
+section p {
+    margin-bottom: 0.9rem;
+    color: var(--text-main);
+    font-size: 1.02rem;
+}
+
+.inicio p {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 1.4rem;
+}
+
+section img {
+    display: block;
+    margin: 1.6rem auto 0;
+    width: 70%;
+    max-width: 430px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+ul {
+    padding-left: 1.2rem;
+}
+
+ul li {
+    margin-bottom: 0.4rem;
+    color: var(--text-muted);
+}
+
+/* =========================
+   CARRUSEL
+   ========================= */
+.carrusel-contenedor {
+    margin-top: 2rem;
+}
+
+.carrusel-titulo {
+    text-align: center;
+    font-size: 1.35rem;
+    margin-bottom: 0.8rem;
+}
+
+.carrusel {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.carrusel-slide {
+    display: none;
+}
+
+.carrusel-slide img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.carrusel-slide.activa {
+    display: block;
+}
+
+.carrusel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-top: 0.7rem;
+}
+
+.carrusel-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--color-accent-soft);
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.12s ease;
+}
+
+.carrusel-dot.activo {
+    background-color: var(--color-accent);
+    transform: scale(1.1);
+}
+
+/* =========================
+   PRODUCTOS / SERVICIOS
+   ========================= */
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.6rem;
+    margin-top: 1.6rem;
+}
+
+.producto-card {
+    background-color: var(--bg-surface);
+    border-radius: 16px;
+    padding: 1.1rem;
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+    border-color: var(--color-accent);
+}
+
+.producto-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 0.8rem;
+}
+
+.producto-card h3 {
+    margin: 0.3rem 0 0.2rem;
+    font-size: 1.15rem;
+}
+
+.producto-descripcion {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.producto-precio {
+    margin-top: 0.7rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* =========================
+   FORMULARIOS
+   ========================= */
+form {
+    margin-top: 1.2rem;
+}
+
+label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: block;
+    margin-bottom: 0.2rem;
+    color: var(--text-main);
+}
+
+input,
+textarea,
+button {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    font-family: inherit;
+    font-size: 0.96rem;
+}
+
+input,
+textarea {
+    background-color: #FCFAF8;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button {
+    margin-top: 0.7rem;
+    background-color: var(--color-accent);
+    color: var(--color-primary);
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:hover {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+footer {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2.3rem;
+    font-size: 0.9rem;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+@media (max-width: 720px) {
+    section {
+        margin: 1.8rem 1rem;
+        padding: 1.8rem 1.3rem;
+    }
+
+    header h1 {
+        font-size: 1.7rem;
+    }
+
+    nav ul {
+        width: 100%;
+        justify-content: center;
+    }
+}
+ /* Contenedores para centrar y dar estilo */
+ .video-container { 
+ background: white;
+ padding: 20px;
+ margin: 20px auto;
+ width: 80%;
+ max-width: 700px;
+ border-radius: 10px;
+ box-shadow: 0 0 10px rgba(0,0,0,0.1);
+ }
+
+ video, iframe {
+ width: 100%;
+ border-radius: 10px;
+border: 2px solid #ccc;
+}
